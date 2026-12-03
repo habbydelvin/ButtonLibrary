@@ -15,12 +15,21 @@
   --io:cubic-bezier(.65,0,.35,1);
   --spring:cubic-bezier(.34,1.56,.64,1);
   --juice:1;
+  /* ui-craft surface. Lab chrome uses these; specimen buttons keep their own plates. */
+  --edge:rgb(255 255 255 / 0.12);           /* light alpha edge on the dark page */
+  --edge-strong:rgb(255 255 255 / 0.22);
+  --r-card:16px;
+  --r-bar:14px;
+  --r-ctl:10px;
+  --pad-card:16px;
+  --pad-seg:3px;
+  --ease:var(--out);                        /* one easing family for chrome motion */
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{
   background:#0b0d12;
-  background-image:radial-gradient(80% 50% at 50% 0%, #151a26 0%, #0b0d12 65%);
+  background-image:radial-gradient(80% 50% at 50% 0% in oklch, #151a26 0%, #0b0d12 65%);
   color:#e7e9ef;
   font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   min-height:100vh;
@@ -33,28 +42,28 @@ header h1{margin:0; font-size:23px; letter-spacing:-.01em}
 header p{margin:4px 0 0; color:#8b93a5; font-size:13px}
 
 .top-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
-.seg{display:inline-flex; padding:3px; background:#141822; border:1px solid #232938; border-radius:10px}
-.seg button{border:0; background:transparent; color:#8b93a5; font:600 12px system-ui; padding:5px 11px; border-radius:7px; cursor:pointer; transition:background .15s, color .15s}
+.seg{display:inline-flex; padding:var(--pad-seg); background:#141822; border:1px solid var(--edge); border-radius:var(--r-ctl)}
+.seg button{border:0; background:transparent; color:#8b93a5; font:600 12px system-ui; padding:7px 14px; min-height:32px; border-radius:calc(var(--r-ctl) - var(--pad-seg)); cursor:pointer; transition:background var(--t1) var(--ease), color var(--t1) var(--ease)}
 .seg button:hover{color:#d5dbe7}
-.seg button[aria-pressed="true"]{background:#293246; color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-.seg.views button[aria-pressed="true"]{background:#3b6dff; color:#fff; box-shadow:0 0 14px rgba(59,109,255,.32)}
-.ctl{border:1px solid #232938; background:#141822; color:#c9cfdb; font:600 12px system-ui; padding:7px 12px; border-radius:10px; cursor:pointer; transition:background .15s, transform .1s}
+.seg button[aria-pressed="true"]{background:#293246; color:#fff; box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.1)}
+.seg.views button[aria-pressed="true"]{background:#3b6dff; color:#fff; box-shadow:0 0 14px rgb(59 109 255 / 0.32)}
+.ctl{border:1px solid var(--edge); background:#141822; color:#c9cfdb; font:600 12px system-ui; padding:8px 14px; min-height:36px; border-radius:var(--r-ctl); cursor:pointer; transition:background var(--t1) var(--ease), transform var(--t1) var(--ease)}
 .ctl:hover{background:#1c2230}
 .ctl:active{transform:scale(.96)}
 
 /* ---------- slim feel bar ---------- */
 .feelbar{
   display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; justify-content:space-between;
-  padding:10px 16px; margin-bottom:20px;
-  background:rgba(20,24,34,.85); border:1px solid #222836; border-radius:14px;
+  padding:10px var(--pad-card); margin-bottom:20px;
+  background:rgb(20 24 34 / 0.85); border:1px solid var(--edge); border-radius:var(--r-bar);
   backdrop-filter:blur(10px);
 }
 .feel-group{display:flex; flex-wrap:wrap; gap:14px 20px; align-items:center}
 .feel-presets{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
 .feel-lbl{font:600 11px ui-monospace,Menlo,monospace; text-transform:uppercase; letter-spacing:.08em; color:#6b7488; margin-right:2px}
-.pill-btn{border:1px solid #262d3d; background:#171c28; color:#a9b2c4; font:600 12px system-ui; padding:5px 11px; border-radius:999px; cursor:pointer; transition:all .15s}
-.pill-btn:hover{border-color:#3b465f; color:#fff}
-.pill-btn[aria-pressed="true"]{background:#3b6dff; border-color:#5a85ff; color:#fff; box-shadow:0 0 14px rgba(59,109,255,.35)}
+.pill-btn{border:1px solid var(--edge); background:#171c28; color:#a9b2c4; font:600 12px system-ui; padding:7px 14px; min-height:32px; border-radius:999px; cursor:pointer; transition:background var(--t1) var(--ease), border-color var(--t1) var(--ease), color var(--t1) var(--ease), box-shadow var(--t1) var(--ease)}
+.pill-btn:hover{border-color:var(--edge-strong); color:#fff}
+.pill-btn[aria-pressed="true"]{background:#3b6dff; border-color:rgb(90 133 255 / 0.7); color:#fff; box-shadow:0 0 14px rgb(59 109 255 / 0.35)}
 .slider-ctl{display:flex; align-items:center; gap:9px; font-size:12.5px; color:#c4cad7}
 .slider-ctl input[type=range]{width:104px; accent-color:#5a85ff; cursor:pointer}
 .slider-ctl output{min-width:34px; text-align:right; font:600 11.5px ui-monospace,Menlo,monospace; color:#8b93a5}
@@ -66,15 +75,15 @@ header p{margin:4px 0 0; color:#8b93a5; font-size:13px}
 @media (max-width:440px){ .grid.piroker-grid{grid-template-columns:1fr} }
 
 .card{
-  background:#12151d; border:1px solid #1f2431; border-radius:16px; overflow:hidden;
-  display:flex; flex-direction:column; transition:border-color .2s ease;
+  background:#12151d; border:1px solid var(--edge); border-radius:var(--r-card); overflow:hidden;
+  display:flex; flex-direction:column; transition:border-color var(--t2) var(--ease);
 }
-.card:hover{border-color:#2d3447}
+.card:hover{border-color:var(--edge-strong)}
 .stage{
   position:relative; height:174px; display:grid; place-items:center; overflow:hidden;
   perspective:750px; transition:filter var(--t3) var(--out);
 }
-.stage.pstage{height:164px; background:radial-gradient(120% 100% at 50% 0%, #191e2b 0%, #10131b 75%)}
+.stage.pstage{height:164px; background:radial-gradient(120% 100% at 50% 0% in oklch, #191e2b 0%, #10131b 75%)}
 .stage canvas.fx{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:4}
 .stage.hitflash::before{
   content:""; position:absolute; inset:0; z-index:5; pointer-events:none;
@@ -83,12 +92,12 @@ header p{margin:4px 0 0; color:#8b93a5; font-size:13px}
 }
 @keyframes hitflash{from{opacity:1}to{opacity:0}}
 
-.meta{padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1}
+.meta{padding:14px var(--pad-card) var(--pad-card); display:flex; flex-direction:column; gap:6px; flex:1}
 .meta h3{margin:0; font-size:14.5px; display:flex; justify-content:space-between; align-items:baseline; gap:10px}
 .meta h3 i{font-style:normal; color:#576075; font:600 11px ui-monospace,Menlo,monospace; margin-right:6px}
-.ref{flex:0 0 auto; font-size:10.5px; font-weight:500; color:#8b93a5; border:1px solid #282e3e; padding:1px 8px; border-radius:99px; white-space:nowrap}
+.ref{flex:0 0 auto; font-size:10.5px; font-weight:500; color:#8b93a5; border:1px solid var(--edge); padding:1px 8px; border-radius:99px; white-space:nowrap}
 .meta p{margin:0; color:#969fb1; font-size:12.5px}
-.curve{margin-top:4px; background:#0e1118; border:1px solid #1d2230; border-radius:10px; padding:6px 8px 4px}
+.curve{margin-top:4px; background:#0e1118; border:1px solid var(--edge); border-radius:calc(var(--r-card) - var(--pad-card)); padding:6px 8px 4px}
 .curve svg{display:block; width:100%; height:58px; overflow:visible}
 .curve .cl{display:flex; justify-content:space-between; gap:8px; white-space:nowrap; overflow:hidden; font:10px ui-monospace,Menlo,monospace; color:#6b7488; margin-top:2px}
 .curve .cl b{font-weight:600}
@@ -97,13 +106,13 @@ header p{margin:4px 0 0; color:#8b93a5; font-size:13px}
 .state b{color:#cfd6e4; font-weight:600}
 .hint{position:absolute; right:10px; bottom:8px; font:600 10.5px ui-monospace,Menlo,monospace; opacity:.45; z-index:2; pointer-events:none}
 .mini-btn{
-  position:absolute; right:10px; top:10px; z-index:5;
-  border:1px solid #2b3347; background:rgba(16,20,30,.85); color:#a9b3c7;
-  font:600 11px system-ui; padding:4px 9px; border-radius:999px; cursor:pointer;
-  transition:border-color .15s, color .15s, transform .1s;
+  position:absolute; right:6px; top:6px; z-index:5;
+  border:1px solid var(--edge); background:rgb(16 20 30 / 0.85); color:#a9b3c7;
+  font:600 11px system-ui; padding:8px 12px; min-height:32px; border-radius:999px; cursor:pointer;
+  transition:border-color var(--t1) var(--ease), color var(--t1) var(--ease), transform var(--t1) var(--ease);
 }
-.mini-btn:hover{border-color:#4b5a7a; color:#fff}
-.mini-btn:active{transform:scale(.95)}
+.mini-btn:hover{border-color:var(--edge-strong); color:#fff}
+.mini-btn:active{transform:scale(.96)}
 
 /* ---------- shared button reset & pointer sheen ---------- */
 .b,.pt{
@@ -114,12 +123,20 @@ header p{margin:4px 0 0; color:#8b93a5; font-size:13px}
   touch-action:manipulation; will-change:transform; transform-style:preserve-3d;
 }
 .b:focus,.pt:focus{outline:none}
-.b:focus-visible,.pt:focus-visible{outline:2px solid #ffd166; outline-offset:4px}
+.b:focus-visible,.pt:focus-visible,.ctl:focus-visible,.seg button:focus-visible,.pill-btn:focus-visible,.mini-btn:focus-visible,.side-picks button:focus-visible,#view-craft button:focus-visible,#view-craft input:focus-visible,#view-craft [tabindex]:focus-visible{outline:2px solid rgb(255 209 102 / 0.9); outline-offset:3px}
+
+/* ui-craft: chrome motion yields to the platform. Specimen buttons keep their own motion. */
+@media (prefers-reduced-motion: reduce){
+  .seg button,.ctl,.pill-btn,.mini-btn,.card,.ecard,.sheen,.side-picks button{
+    transition:none;
+  }
+  .ctl:active,.mini-btn:active{transform:none}
+}
 .sheen{
   position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:3; overflow:hidden;
   opacity:calc(var(--sh) * var(--juice));
-  transition:opacity 180ms ease;
-  background:radial-gradient(100px circle at var(--mx) var(--my), rgba(255,255,255,.32), rgba(255,255,255,.06) 45%, transparent 72%);
+  transition:opacity var(--t2) var(--ease);
+  background:radial-gradient(100px circle at var(--mx) var(--my), rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.06) 45%, transparent 72%);
   mix-blend-mode:soft-light;
 }
 .txt{position:relative; z-index:2; display:inline-flex; align-items:center; gap:7px; pointer-events:none}
@@ -616,40 +633,40 @@ header p{margin:4px 0 0; color:#8b93a5; font-size:13px}
 .side-tune{
   display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center;
   margin:0 0 12px; padding:8px 12px;
-  background:rgba(20,24,34,.85); border:1px solid #222836; border-radius:12px;
+  background:rgb(20 24 34 / 0.85); border:1px solid var(--edge); border-radius:var(--r-bar);
 }
 .side-tune .slider-ctl input[type=range]{width:148px}
 .side-json{
   display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-start;
-  margin:0 0 12px; padding:8px 12px;
-  background:rgba(20,24,34,.85); border:1px solid #222836; border-radius:12px;
+  margin:0 0 12px; padding:12px;
+  background:rgb(20 24 34 / 0.85); border:1px solid var(--edge); border-radius:var(--r-bar);
 }
 .side-json textarea{
   flex:1 1 240px; min-width:200px; height:148px; resize:none;
   margin:0; padding:8px 10px;
-  border:1px solid #262d3d; border-radius:10px;
+  border:1px solid var(--edge); border-radius:calc(var(--r-bar) - 12px);
   background:#0e1118; color:#c9d2e3;
   font:12px/1.45 ui-monospace,Menlo,monospace;
 }
 .side-json-acts{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
 .side-picks button{
-  border:1px solid #262d3d; background:#171c28; color:#a9b2c4;
-  font:600 12px system-ui; padding:6px 11px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--edge); background:#171c28; color:#a9b2c4;
+  font:600 12px system-ui; padding:7px 14px; min-height:32px; border-radius:999px; cursor:pointer;
+  transition:background var(--t1) var(--ease), border-color var(--t1) var(--ease), color var(--t1) var(--ease);
 }
-.side-picks button[aria-pressed="true"]{background:#3b6dff; border-color:#5a85ff; color:#fff; box-shadow:0 0 14px rgba(59,109,255,.35)}
-.side-picks button:focus-visible{outline:2px solid #ffd166; outline-offset:2px}
+.side-picks button[aria-pressed="true"]{background:#3b6dff; border-color:rgb(90 133 255 / 0.7); color:#fff; box-shadow:0 0 14px rgb(59 109 255 / 0.35)}
 .side-stage{
   --side-slack: 140px;
   position:relative; height:300px; border-radius:18px; overflow:hidden;
   display:flex; align-items:center; padding:0 28px;
   background:#0c1018;
-  border:1px solid #242b3a;
+  border:1px solid var(--edge);
 }
 .side-bg{
   position:absolute; inset:0; z-index:0; transform-origin:center center;
   background:
-    radial-gradient(80% 80% at 0% 0%, rgba(59,109,255,.14), transparent 50%),
-    linear-gradient(180deg, #161b26, #10141c);
+    radial-gradient(80% 80% at 0% 0% in oklch, rgb(59 109 255 / 0.14), transparent 50%),
+    linear-gradient(180deg in oklch, #161b26, #10141c);
 }
 .side-scrim{position:absolute; inset:0; z-index:1; background:#000; opacity:0; pointer-events:none}
 /* Steam Key art is 328×156; the banner band spans y 44–134. --side-face is set from JS. */
@@ -699,17 +716,17 @@ header p{margin:4px 0 0; color:#8b93a5; font-size:13px}
 .edge-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:18px}
 @media (max-width:440px){ .edge-grid{grid-template-columns:1fr} }
 .ecard{
-  background:#12151d; border:1px solid #1f2431; border-radius:16px; overflow:hidden;
-  display:flex; flex-direction:column; transition:border-color .2s ease;
+  background:#12151d; border:1px solid var(--edge); border-radius:var(--r-card); overflow:hidden;
+  display:flex; flex-direction:column; transition:border-color var(--t2) var(--ease);
 }
-.ecard:hover{border-color:#2f384d}
+.ecard:hover{border-color:var(--edge-strong)}
 .estage{
   position:relative; height:196px; overflow:hidden;
-  background:radial-gradient(110% 100% at 50% 0%, #181e2c 0%, #0e1118 75%);
-  border-bottom:1px solid #1c212e;
+  background:radial-gradient(110% 100% at 50% 0% in oklch, #181e2c 0%, #0e1118 75%);
+  border-bottom:1px solid var(--edge);
 }
 .estage canvas.fx{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:5}
-.emeta{padding:14px 16px 16px; display:flex; flex-direction:column; gap:5px; flex:1}
+.emeta{padding:14px var(--pad-card) var(--pad-card); display:flex; flex-direction:column; gap:5px; flex:1}
 .emeta h3{margin:0; font-size:14.5px; display:flex; justify-content:space-between; align-items:baseline; gap:10px}
 .emeta h3 i{font-style:normal; color:#576075; font:600 11px ui-monospace,Menlo,monospace; margin-right:6px}
 .emeta p{margin:0; color:#969fb1; font-size:12.5px}
@@ -1261,6 +1278,201 @@ header p{margin:4px 0 0; color:#8b93a5; font-size:13px}
 @media (prefers-reduced-motion: reduce){
   .poprow{transition:none}
 }
+
+/* ============================================================
+   VIEW: UI MOTION — the Motion rules in ui-craft.md, looping
+   The Feel presets drive it. Spring cards ease on the lab's spring, sampled into linear().
+   Keyframe cards scale time by --snap and size by --juice. --k is the slow-mo multiplier.
+   ============================================================ */
+#view-craft{
+  --uc-move:var(--io); --uc-fade:var(--out);
+  --uc-spring:var(--io); --uc-spring-t:280ms;   /* replaced from JS with the current feel */
+  --uc-amp:var(--juice);
+  --uc-kf:calc(var(--k) * var(--snap));
+}
+.craft-lead{margin:0 0 12px; color:#8b93a5; font-size:13px; max-width:76ch}
+.craft-lead code{font:600 12px ui-monospace,Menlo,monospace; color:#c9d2e3}
+.craft-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:4px}
+.uc-sub{margin:4px 2px 10px; font:600 11px ui-monospace,Menlo,monospace; text-transform:uppercase; letter-spacing:.08em; color:#6b7488}
+#view-craft .grid + .uc-sub{margin-top:20px}
+
+.uc-stage{cursor:pointer}
+.uc-stage[data-mode="static"]{cursor:default}
+.uc-stage > *{grid-area:1/1}
+#view-craft .uc-stage{transition:opacity calc(200ms * var(--k)) var(--uc-fade)}
+#view-craft.uc-spot .card.uc-dim .uc-stage{opacity:.4}
+#view-craft.uc-spot .card.uc-live{border-color:var(--edge-strong)}
+#view-craft .curve .cl .ok{color:#8b93a5}
+#view-craft .curve .cl .over{color:#ff9da1}
+
+/* ---------- Weight and timing ---------- */
+/* Bounce: rest at the apex, fall (ease-in), stretch along the fall, squash on the floor,
+   stretch leaving it, rise (ease-out) back to round. Scale hinges on the ball's bottom edge,
+   so the squash stays on the floor. Fall and rise are each one move: 260ms × --uc-kf. */
+.uc-floor{
+  position:absolute; left:24%; right:24%; top:calc(50% + 53px); height:20px;
+  border-top:1px solid var(--edge-strong);
+  background:linear-gradient(180deg in oklch, rgb(255 255 255 / 0.09), transparent);
+}
+.uc-shadow{
+  position:absolute; left:50%; top:calc(50% + 50px); width:50px; height:10px; margin-left:-25px; border-radius:50%;
+  background:radial-gradient(closest-side, rgb(0 0 0 / 0.9), transparent);
+  transform:scale(.55); opacity:.35;
+}
+.uc-ball{
+  width:46px; height:46px; border-radius:50%;
+  background:linear-gradient(180deg in oklch, #8fb8ff, #3b6dff);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.45);
+  transform-origin:50% 100%;
+  transform:translateY(-46px);
+}
+.uc-squash.go .uc-ball{animation:ucBounce calc(520ms * var(--uc-kf)) both}
+.uc-squash.go .uc-shadow{animation:ucBounceShadow calc(520ms * var(--uc-kf)) both}
+@keyframes ucBounce{
+  0%{transform:translateY(-46px); animation-timing-function:cubic-bezier(.55, 0, 1, .45)}
+  44%{transform:translateY(24px) scale(calc(1 - .1 * var(--uc-amp)), calc(1 + .12 * var(--uc-amp))); animation-timing-function:linear}
+  50%{transform:translateY(30px) scale(calc(1 + .3 * var(--uc-amp)), calc(1 - .3 * var(--uc-amp))); animation-timing-function:linear}
+  56%{transform:translateY(24px) scale(calc(1 - .1 * var(--uc-amp)), calc(1 + .14 * var(--uc-amp))); animation-timing-function:cubic-bezier(0, .55, .45, 1)}
+  100%{transform:translateY(-46px)}
+}
+@keyframes ucBounceShadow{
+  0%{transform:scale(.55); opacity:.35; animation-timing-function:cubic-bezier(.55, 0, 1, .45)}
+  50%{transform:scale(calc(1 + .15 * var(--uc-amp)), 1); opacity:.85; animation-timing-function:cubic-bezier(0, .55, .45, 1)}
+  100%{transform:scale(.55); opacity:.35}
+}
+
+.uc-dart{
+  width:64px; height:28px; border-radius:6px 14px 14px 6px;
+  background:linear-gradient(90deg in oklch, #ffd166, #f4a261);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.4), 0 8px 16px rgb(0 0 0 / 0.3);
+  transform:translateX(-40px);
+}
+.uc-anticipate.at-end .uc-dart{animation:ucWindOut calc(280ms * var(--uc-kf)) var(--uc-move) both}
+.uc-anticipate.back .uc-dart{animation:ucWindBack calc(280ms * var(--uc-kf)) var(--uc-move) both}
+@keyframes ucWindOut{0%{transform:translateX(-40px)}25%{transform:translateX(calc(-40px - 12px * var(--uc-amp)))}100%{transform:translateX(40px)}}
+@keyframes ucWindBack{0%{transform:translateX(40px)}25%{transform:translateX(calc(40px + 12px * var(--uc-amp)))}100%{transform:translateX(-40px)}}
+
+.uc-lane{position:relative; width:min(220px, 80%); height:56px; border-inline:1px solid var(--edge)}
+.uc-lane b,.uc-lane s{position:absolute; left:0; width:28px; height:16px; border-radius:8px; display:block; text-decoration:none}
+.uc-lane b{top:8px; background:#6ea8ff; transition:left var(--uc-spring-t) var(--uc-spring)}
+.uc-lane s{bottom:8px; background:rgb(255 255 255 / 0.28); transition:left var(--uc-spring-t) linear}
+.uc-ease.at-end .uc-lane b,.uc-ease.at-end .uc-lane s{left:calc(100% - 28px)}
+
+.uc-snaps{display:flex; gap:20px; align-items:flex-end}
+.uc-snaps span{display:flex; flex-direction:column-reverse; align-items:center; gap:8px; font:600 10px ui-monospace,Menlo,monospace; color:#8b93a5}
+.uc-snaps i{width:22px; height:22px; border-radius:7px; background:#6ea8ff; display:block}
+.uc-snaps .over{color:#ff9da1}
+.uc-snaps .over i{background:#ff6b6b}
+.uc-snap.go i{animation:ucBob var(--uc-dur) var(--uc-move) both}
+@keyframes ucBob{50%{transform:translateY(-24px)}100%{transform:none}}
+
+.uc-follow-row{position:relative; width:160px; height:72px}
+.uc-body{
+  position:absolute; left:34px; top:12px; width:92px; height:48px; border-radius:12px;
+  background:#232a3a; border:1px solid var(--edge);
+  transform:translateX(-30px); transition:transform var(--uc-spring-t) var(--uc-spring);
+}
+.uc-badge{
+  position:absolute; left:116px; top:3px; width:18px; height:18px; border-radius:50%; background:#ffd166;
+  transform:translateX(-30px); transition:transform var(--uc-spring-t) var(--uc-spring) calc(60ms * var(--k));
+}
+.uc-follow.at-end .uc-body,.uc-follow.at-end .uc-badge{transform:translateX(30px)}
+
+.uc-pair{display:flex; gap:26px; align-items:center}
+.uc-check,.uc-cross{width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font:800 22px/1 system-ui}
+.uc-check{background:#123a29; color:#8ff0c0; border:1px solid rgb(143 240 192 / 0.4)}
+.uc-cross{background:#3d1416; color:#ff9da1; border:1px solid rgb(255 157 161 / 0.4)}
+.uc-check.go{animation:ucOvershoot calc(280ms * var(--uc-kf)) var(--uc-move) both}
+.uc-cross.go{animation:ucShake calc(280ms * var(--uc-kf)) var(--uc-move) both}
+@keyframes ucOvershoot{
+  0%{transform:scale(calc(1 - .4 * var(--uc-amp)))}
+  55%{transform:scale(calc(1 + .3 * var(--uc-amp))) rotate(calc(-8deg * var(--uc-amp)))}
+  80%{transform:scale(calc(1 - .05 * var(--uc-amp)))}
+  100%{transform:none}
+}
+@keyframes ucShake{
+  20%{transform:translateX(calc(-7px * var(--uc-amp)))}
+  45%{transform:translateX(calc(6px * var(--uc-amp)))}
+  70%{transform:translateX(calc(-3px * var(--uc-amp)))}
+  100%{transform:none}
+}
+
+/* ---------- Path and focus ---------- */
+/* Staging: the rest dim and blur first, in place; 80ms later the one subject lifts (200ms).
+   Each visit hands the focus to the next tile. 80 + 200 = 280ms × --uc-kf. */
+.uc-tiles{display:flex; gap:10px}
+.uc-tile{
+  width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+  color:#fff; font:700 17px/1 system-ui;
+  background:linear-gradient(180deg in oklch, oklch(0.70 0.13 var(--h)), oklch(0.56 0.14 var(--h)));
+  border:1px solid rgb(255 255 255 / 0.16);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 10px rgb(0 0 0 / 0.3);
+  transition:
+    opacity calc(120ms * var(--uc-kf)) var(--uc-fade),
+    filter calc(120ms * var(--uc-kf)) var(--uc-fade),
+    transform calc(200ms * var(--uc-kf)) var(--uc-move),
+    box-shadow calc(200ms * var(--uc-kf)) var(--uc-fade);
+}
+.uc-staging.at-end .uc-tile:not(.on){opacity:.28; filter:blur(1.5px) saturate(.3)}
+.uc-staging.at-end .uc-tile.on{
+  transform:translateY(calc(-10px * var(--uc-amp))) scale(calc(1 + .14 * var(--uc-amp)));
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.3), 0 0 0 2px rgb(255 255 255 / 0.75), 0 14px 24px rgb(0 0 0 / 0.45);
+  transition-delay:calc(80ms * var(--uc-kf));
+}
+.uc-pool{
+  width:96px; height:96px; border-radius:50%;
+  background:radial-gradient(closest-side, rgb(255 255 255 / 0.13), transparent);
+  transform:translateX(calc((var(--i, 0) - 1.5) * 54px));
+  opacity:0; transition:opacity calc(120ms * var(--uc-kf)) var(--uc-fade);
+}
+.uc-staging.at-end .uc-pool{opacity:1}
+
+.uc-key{width:44px; height:44px; border:1px dashed rgb(255 255 255 / 0.22); border-radius:12px; transform:translate(-48px, 14px)}
+.uc-key.end{transform:translate(48px, -14px) rotate(90deg); border-radius:22px}
+.uc-pose{
+  width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+  background:#e7ecf6; color:#111520; font:800 15px system-ui;
+  transform:translate(-48px, 14px);
+  transition:transform var(--uc-spring-t) var(--uc-spring), border-radius var(--uc-spring-t) var(--uc-spring), background calc(200ms * var(--k)) var(--uc-fade);
+}
+.uc-poses.at-end .uc-pose{transform:translate(48px, -14px) rotate(90deg); border-radius:22px; background:#ffd166}
+
+/* One rotation about a pivot 110px below the orb, so the path is a true arc at any easing,
+   overshoot included. ±45° spans ±78px and drops 32px; -16px centers the arc in the stage. */
+.uc-paths{width:220px; height:80px; overflow:visible}
+.uc-paths .chord{stroke:rgb(255 255 255 / 0.16); stroke-dasharray:3 4}
+.uc-paths .arc{stroke:rgb(114 239 221 / 0.35); stroke-dasharray:3 4}
+.uc-orb{
+  display:block; width:28px; height:28px; border-radius:50%; background:#72efdd; box-shadow:0 6px 14px rgb(0 0 0 / 0.35);
+  transform-origin:50% calc(50% + 110px);
+  transform:translateY(-16px) rotate(-45deg);
+  transition:transform var(--uc-spring-t) var(--uc-spring);
+}
+.uc-arc.at-end .uc-orb{transform:translateY(-16px) rotate(45deg)}
+
+.uc-star{font-size:34px; line-height:1; color:#ffd166}
+.uc-ring{width:48px; height:48px; border-radius:50%; border:2px solid rgb(255 209 102 / 0.7); opacity:0}
+.uc-second.go .uc-star{animation:ucPop calc(240ms * var(--uc-kf)) var(--uc-move) both}
+.uc-second.go .uc-ring{animation:ucRing calc(220ms * var(--uc-kf)) var(--uc-fade) calc(40ms * var(--uc-kf)) both}
+@keyframes ucPop{50%{transform:scale(calc(1 + .18 * var(--uc-amp)))}100%{transform:none}}
+@keyframes ucRing{0%{opacity:.9; transform:scale(.6)}100%{opacity:0; transform:scale(calc(1 + .5 * var(--uc-amp)))}}
+
+.uc-plates{display:flex; gap:16px}
+.uc-plate{
+  width:92px; height:52px; border-radius:var(--r-ctl); display:grid; place-items:center;
+  font:600 11px system-ui; color:#c9d2e3; background:#1c2230; border:1px solid var(--edge);
+}
+.uc-plate.raised{box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.16), 0 10px 18px rgb(0 0 0 / 0.4)}
+.uc-plate.pressed{background:#161b26; box-shadow:inset 0 2px 6px rgb(0 0 0 / 0.5)}
+
+.uc-tokens{margin:0; width:88%; display:grid; grid-template-columns:auto minmax(0, 1fr); gap:6px 12px; font:10.5px ui-monospace,Menlo,monospace}
+.uc-tokens dt{color:#6b7488; white-space:nowrap}
+.uc-tokens dd{margin:0; color:#c9d2e3; overflow-wrap:anywhere}
+
+/* Reduced motion: no loops, every card rests on its end pose. */
+@media (prefers-reduced-motion: reduce){
+  #view-craft *,#view-craft *::before,#view-craft *::after{animation:none !important; transition:none !important}
+}
 </style>
 </head>
 <body>
@@ -1268,7 +1480,7 @@ header p{margin:4px 0 0; color:#8b93a5; font-size:13px}
   <header>
     <div>
       <h1>Button Animation Library</h1>
-      <p>Piroker tabs, pop-scale menu rows, 31 game-UI styles, side-entry widgets, and real-game comparisons.</p>
+      <p>Piroker tabs, pop-scale menu rows, 31 game-UI styles, side-entry widgets, real-game comparisons, and the UI motion rules.</p>
     </div>
     <div class="top-actions">
       <div class="seg views" role="group" aria-label="Library view">
@@ -1277,6 +1489,7 @@ header p{margin:4px 0 0; color:#8b93a5; font-size:13px}
         <button type="button" data-view="styles" aria-pressed="false">All 31 Styles</button>
         <button type="button" data-view="sides" aria-pressed="false">Side Widgets</button>
         <button type="button" data-view="games" aria-pressed="false">Game Comparisons (9)</button>
+        <button type="button" data-view="craft" aria-pressed="false">UI Motion (12)</button>
       </div>
       <div class="seg" role="group" aria-label="Motion speed">
         <button type="button" data-speed="1" aria-pressed="true">1×</button>
@@ -2524,6 +2737,120 @@ header p{margin:4px 0 0; color:#8b93a5; font-size:13px}
     </div>
   </section>
 
+  <section class="view" id="view-craft" aria-label="UI motion rules" hidden>
+    <p class="craft-lead">Each card is one Motion rule from <code>ui-craft.md</code>, and every card loops. The Feel buttons at the top (Crisp UI, Balanced Game, Hyper Arcade, plus the sliders and Juice) change the spring, the timing, and the size of each move. Under each card, a curve shows the motion against the 300ms cap. Spotlight plays one card at a time, as Staging asks. Click any card to play it. Reduced motion stops the loops.</p>
+    <div class="craft-bar">
+      <span class="feel-lbl">Loop</span>
+      <div class="seg" role="group" aria-label="Loop mode">
+        <button type="button" data-uc-loop="all" aria-pressed="true">All</button>
+        <button type="button" data-uc-loop="spot" aria-pressed="false">Spotlight</button>
+        <button type="button" data-uc-loop="off" aria-pressed="false">Paused</button>
+      </div>
+    </div>
+
+    <h3 class="uc-sub">Weight and timing</h3>
+    <div class="grid">
+      <article class="card">
+        <div class="stage uc-stage uc-squash" data-mode="once" data-kind="bounce" data-ms="260" role="button" tabindex="0" aria-label="Play squash and stretch"><span class="uc-floor" aria-hidden="true"></span><span class="uc-shadow" aria-hidden="true"></span><span class="uc-ball" aria-hidden="true"></span></div>
+        <div class="meta"><h3>Squash &amp; stretch</h3><p>The ball speeds up as it falls and stretches along the fall. It squashes flat on the floor, stretches again as it leaves, and slows back to round at the top. Juice sets how far it deforms.</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage uc-stage uc-anticipate" data-mode="toggle" data-kind="kf" data-ms="280" role="button" tabindex="0" aria-label="Play anticipation"><span class="uc-dart" aria-hidden="true"></span></div>
+        <div class="meta"><h3>Anticipation</h3><p>The first quarter is a small pull back, then the move. Juice sets the depth of the pull back.</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage uc-stage uc-ease" data-mode="toggle" data-kind="spring" role="button" tabindex="0" aria-label="Play slow in and slow out"><span class="uc-lane" aria-hidden="true"><b></b><s></s></span></div>
+        <div class="meta"><h3>Slow in &amp; slow out</h3><p>The blue bar rides the preset's spring. The dim bar takes the same time at constant speed, which the rule forbids.</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage uc-stage uc-snap" data-mode="once" data-kind="snap" data-ms="460" role="button" tabindex="0" aria-label="Play snappy timing">
+          <div class="uc-snaps" aria-hidden="true">
+            <span style="--uc-dur:calc(120ms * var(--k))">120<i></i></span>
+            <span style="--uc-dur:calc(240ms * var(--k))">240<i></i></span>
+            <span class="over" style="--uc-dur:calc(460ms * var(--k))">460<i></i></span>
+          </div>
+        </div>
+        <div class="meta"><h3>Snappy timing</h3><p>The same move and easing at three durations. Presets don't change this card, because it is the yardstick: 460ms is over the cap.</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage uc-stage uc-follow" data-mode="toggle" data-kind="spring" data-lag="60" role="button" tabindex="0" aria-label="Play follow through">
+          <span class="uc-follow-row" aria-hidden="true"><span class="uc-body"></span><span class="uc-badge"></span></span>
+        </div>
+        <div class="meta"><h3>Follow through</h3><p>The badge starts 60ms after the card, so it is still settling after the card has stopped.</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage uc-stage" data-mode="once" data-kind="kf" data-ms="280" data-targets=".uc-check|.uc-cross" role="button" tabindex="0" aria-label="Play exaggerated feedback">
+          <div class="uc-pair" aria-hidden="true"><span class="uc-check">✓</span><span class="uc-cross">✕</span></div>
+        </div>
+        <div class="meta"><h3>Exaggerated feedback</h3><p>Success overshoots, then error shakes once, taking turns. Each settles on its true pose.</p></div>
+      </article>
+    </div>
+
+    <h3 class="uc-sub">Path and focus</h3>
+    <div class="grid">
+      <article class="card">
+        <div class="stage uc-stage uc-staging" data-mode="toggle" data-kind="kf" data-ms="280" data-cycle=".uc-tile" role="button" tabindex="0" aria-label="Play staging">
+          <span class="uc-pool" aria-hidden="true"></span>
+          <div class="uc-tiles" aria-hidden="true">
+            <span class="uc-tile" style="--h:255">●</span><span class="uc-tile" style="--h:165">▲</span><span class="uc-tile" style="--h:75">■</span><span class="uc-tile" style="--h:345">★</span>
+          </div>
+        </div>
+        <div class="meta"><h3>Staging</h3><p>Focus passes to a different tile on each loop. The others dim and blur first, without moving, so your eye lands on the one tile that lifts. Spotlight does the same across the whole page.</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage uc-stage uc-poses" data-mode="toggle" data-kind="spring" role="button" tabindex="0" aria-label="Play pose to pose">
+          <span class="uc-key" aria-hidden="true"></span><span class="uc-key end" aria-hidden="true"></span>
+          <span class="uc-pose" aria-hidden="true">A</span>
+        </div>
+        <div class="meta"><h3>Pose to pose</h3><p>Only the two dashed poses are written down. The spring draws the frames between, so a bouncy preset swings past the outline.</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage uc-stage uc-arc" data-mode="toggle" data-kind="spring" role="button" tabindex="0" aria-label="Play arcs">
+          <svg class="uc-paths" viewBox="-110 -40 220 80" fill="none" aria-hidden="true">
+            <path class="chord" d="M -77.8 16.2 L 77.8 16.2"/>
+            <path class="arc" d="M -77.8 16.2 A 110 110 0 0 1 77.8 16.2"/>
+          </svg>
+          <span class="uc-orb" aria-hidden="true"></span>
+        </div>
+        <div class="meta"><h3>Arcs</h3><p>The orb swings on one rotation, so it follows the teal curve, not the straight grey line. With a bouncy feel, it overshoots along the same curve.</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage uc-stage uc-second" data-mode="once" data-kind="kf" data-ms="260" role="button" tabindex="0" aria-label="Play secondary action">
+          <span class="uc-ring" aria-hidden="true"></span><span class="uc-star" aria-hidden="true">★</span>
+        </div>
+        <div class="meta"><h3>Secondary action</h3><p>The star pops. A single ring backs it up 40ms later. There is no second flourish.</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage uc-stage" data-mode="static">
+          <div class="uc-plates"><span class="uc-plate raised">Raised</span><span class="uc-plate pressed">Pressed</span></div>
+        </div>
+        <div class="meta"><h3>Solid drawing</h3><p>Both plates are lit from the top. Raised gets a top edge and a cast shadow. Pressed takes the shadow inside. Nothing moves, so it doesn't loop.</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage uc-stage" data-mode="static">
+          <dl class="uc-tokens">
+            <dt>Keyframe easing</dt><dd data-live="ease"></dd>
+            <dt>Spring</dt><dd data-live="spring"></dd>
+            <dt>Time scale</dt><dd data-live="snap"></dd>
+            <dt>Size scale</dt><dd data-live="juice"></dd>
+            <dt>Speed</dt><dd data-live="speed"></dd>
+          </dl>
+        </div>
+        <div class="meta"><h3>Appeal</h3><p>Every card on this tab uses one easing family, one spring, one time scale, and one size scale. The values update when you change the feel.</p></div>
+      </article>
+    </div>
+  </section>
+
   <section class="view" id="view-popmenu" aria-label="Pop-scale menu rows" hidden>
     <div class="grid popmenu-grid">
 
@@ -2631,6 +2958,7 @@ const rSnap = document.getElementById("rSnap"), oSnap = document.getElementById(
 
 function syncFeelUI(presetKey){
   if (window.__redrawCurves) requestAnimationFrame(window.__redrawCurves);
+  if (window.__craftFeel) requestAnimationFrame(window.__craftFeel);
   rBounce.value = feel.bounce; oBounce.textContent = feel.bounce + "%";
   rSnap.value = feel.snap; oSnap.textContent = feel.snap + "%";
   root.style.setProperty("--k", (1 / feel.speed).toFixed(3));
@@ -2654,6 +2982,225 @@ function setView(v){
 document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
   setView(b.dataset.view); sfx("click");
 }));
+
+/* UI Motion tab. Every card loops through visit(): "once" cards play keyframes that return to rest;
+   "toggle" cards move to the end pose, hold, and move back. The Feel presets drive every curve. */
+(() => {
+  const view = document.getElementById("view-craft");
+  if (!view) return;
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const CAP = 300;
+  const HOLD = 600;
+  const IO = unitBezier(.65, 0, .35, 1);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const num = name => parseFloat(getComputedStyle(root).getPropertyValue(name)) || 1;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  const cards = [...view.querySelectorAll(".card")].filter(c => c.querySelector(".uc-stage:not([data-mode='static'])"));
+
+  // The lab's spring for a given bounce/snap, sampled into a CSS linear() easing
+  function springFor(bounce, snap){
+    const saved = [feel.bounce, feel.snap];
+    feel.bounce = bounce; feel.snap = snap;
+    const sp = springResponse(1), { zeta } = springParams(1);
+    [feel.bounce, feel.snap] = saved;
+    const T = Math.max(0.12, sp.settle), N = 48, last = sp.pts.length - 1, step = sp.T / last;
+    const stops = [];
+    for (let i = 0; i <= N; i++){
+      const p = sp.pts[Math.min(last, Math.round((T * i / N) / step))];
+      stops.push(`${(i === N ? 1 : p[1]).toFixed(4)} ${(i / N * 100).toFixed(2)}%`);
+    }
+    return { css:`linear(${stops.join(", ")})`, ms:T * 1000, zeta, over:Math.max(0, (sp.peak - 1) * 100), pts:sp.pts.filter(p => p[0] <= T) };
+  }
+  const ioPts = ms => Array.from({ length:61 }, (_, i) => [ (i / 60) * ms / 1000, IO(i / 60) ]);
+
+  // One small curve per card, on a shared time axis with the 300ms cap marked
+  function curveBox(card){
+    let box = card.querySelector(".curve");
+    if (!box){
+      box = document.createElement("div"); box.className = "curve";
+      box.innerHTML = `<svg viewBox="0 0 300 58" preserveAspectRatio="none"></svg><div class="cl"></div>`;
+      card.querySelector(".meta").appendChild(box);
+    }
+    return box;
+  }
+  function drawCurve(card, series, labelHTML){
+    const box = curveBox(card), svg = box.querySelector("svg");
+    const W = 300, H = 58, pad = 6;
+    const span = Math.max(0.6, ...series.map(s => s.pts[s.pts.length - 1][0] + 0.04));
+    let ymin = 0, ymax = 1.05;
+    series.forEach(s => s.pts.forEach(p => { ymin = Math.min(ymin, p[1]); ymax = Math.max(ymax, p[1]); }));
+    const X = t => (t / span) * W, Y = v => pad + (1 - (v - ymin) / (ymax - ymin)) * (H - pad * 2);
+    const mk = (tag, a) => { const e = document.createElementNS(SVGNS, tag); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+    svg.innerHTML = "";
+    mk("line", { x1:0, x2:W, y1:Y(1), y2:Y(1), stroke:"#2a3142", "stroke-dasharray":"3 3", "vector-effect":"non-scaling-stroke" });
+    mk("line", { x1:0, x2:W, y1:Y(0), y2:Y(0), stroke:"#1f2533", "vector-effect":"non-scaling-stroke" });
+    mk("line", { x1:X(CAP / 1000), x2:X(CAP / 1000), y1:pad - 4, y2:H - pad + 4, stroke:"rgb(255 107 107 / 0.55)", "stroke-dasharray":"2 3", "vector-effect":"non-scaling-stroke" });
+    series.forEach(s => mk("path", {
+      d:s.pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join(""),
+      fill:"none", stroke:s.color, "stroke-width":s.thin ? 1.6 : 2.2, "stroke-dasharray":s.dash || "", "stroke-linejoin":"round", "vector-effect":"non-scaling-stroke"
+    }));
+    const dot = mk("circle", { cx:0, cy:Y(0), r:3.2, fill:"#fff", opacity:0 });
+    box.querySelector(".cl").innerHTML = labelHTML;
+    const main = series[0].pts, end = main[main.length - 1][0];
+    card._dot = realMs => {
+      cancelAnimationFrame(card._dotRaf);
+      const t0 = performance.now();
+      const tick = now => {
+        const u = Math.max(0, Math.min(1, (now - t0) / realMs)), t = u * end;
+        const p = main[Math.min(main.length - 1, Math.round(u * (main.length - 1)))];
+        dot.setAttribute("cx", X(t)); dot.setAttribute("cy", Y(p[1])); dot.setAttribute("opacity", u < 1 ? 1 : 0);
+        if (u < 1) card._dotRaf = requestAnimationFrame(tick);
+      };
+      card._dotRaf = requestAnimationFrame(tick);
+    };
+  }
+  const verdict = ms => ms <= CAP ? `<span class="ok">≤ ${CAP}ms</span>` : `<span class="over">over cap</span>`;
+
+  let spring = springFor(feel.bounce, feel.snap);
+
+  // Real time a card's move takes, including slow-mo (--k) and the snap scale
+  function moveMs(stage){
+    const k = num("--k");
+    switch (stage.dataset.kind){
+      case "spring": return (spring.ms + (+stage.dataset.lag || 0)) * k;
+      case "kf":     return (+stage.dataset.ms) * k * num("--snap");
+      case "bounce": return 2 * (+stage.dataset.ms) * k * num("--snap");
+      case "snap":   return (+stage.dataset.ms) * k;
+    }
+    return 0;
+  }
+
+  // Called from syncFeelUI whenever a preset, slider, juice level, or speed changes
+  window.__craftFeel = () => {
+    const k = num("--k"), snap = num("--snap");
+    spring = springFor(feel.bounce, feel.snap);
+    view.style.setProperty("--uc-spring", spring.css);
+    view.style.setProperty("--uc-spring-t", `${(spring.ms * k).toFixed(0)}ms`);
+    cards.forEach(card => {
+      const st = card.querySelector(".uc-stage"), kind = st.dataset.kind;
+      if (kind === "spring"){
+        const lag = +st.dataset.lag || 0, total = spring.ms + lag;
+        const series = [{ pts:spring.pts.map(p => [p[0] + lag / 1000, p[1]]), color:"#6ea8ff" }];
+        if (st.classList.contains("uc-ease")) series.push({ pts:[[0, 0], [spring.ms / 1000, 1]], color:"rgb(255 255 255 / 0.35)", dash:"4 3", thin:true });
+        drawCurve(card, series, `<span><b>spring</b> +${spring.over.toFixed(0)}% ${total.toFixed(0)}ms</span>${verdict(total)}`);
+      } else if (kind === "kf"){
+        const ms = +st.dataset.ms * snap;
+        drawCurve(card, [{ pts:ioPts(ms), color:"#6ea8ff" }],
+          `<span><b>in-out</b> ${ms.toFixed(0)}ms size×${feel.juice}</span>${verdict(ms)}`);
+      } else if (kind === "bounce"){
+        // Ball height: 1 at the apex, 0 on the floor. Fall eases in, rise eases out.
+        const leg = +st.dataset.ms * snap, fallIn = unitBezier(.55, 0, 1, .45), riseOut = unitBezier(0, .55, .45, 1);
+        const pts = Array.from({ length:121 }, (_, i) => {
+          const u = i / 120, t = u * 2 * leg / 1000;
+          return [t, u < .5 ? 1 - fallIn(u * 2) : riseOut((u - .5) * 2)];
+        });
+        drawCurve(card, [{ pts, color:"#6ea8ff" }],
+          `<span><b>fall, rise</b> ${leg.toFixed(0)}ms each</span>${verdict(leg)}`);
+      } else if (kind === "snap"){
+        drawCurve(card,
+          [{ pts:ioPts(460), color:"#ff6b6b" }, { pts:ioPts(240), color:"#6ea8ff" }, { pts:ioPts(120), color:"#6ea8ff", thin:true }],
+          `<span><b>in-out</b> 120 · 240 · 460ms</span><span class="over">460 over cap</span>`);
+      }
+    });
+
+    const set = (key, text) => { const el = view.querySelector(`[data-live="${key}"]`); if (el) el.textContent = text; };
+    set("ease", "cubic-bezier(.65, 0, .35, 1)");
+    set("spring", `ζ${spring.zeta.toFixed(2)}, settles ${spring.ms.toFixed(0)}ms, +${spring.over.toFixed(0)}%`);
+    set("snap", `×${snap.toFixed(2)} on keyframe cards`);
+    set("juice", `×${feel.juice}`);
+    set("speed", k === 1 ? "1×" : `${(1 / k).toFixed(2)}× slow-mo`);
+  };
+
+  // One visit = one full cycle of a card, ending on its rest pose.
+  // A loop visit carries its generation; when the loop mode changes, it skips its hold and returns to rest.
+  async function visit(card, g){
+    if (card._busy) return wait(120);
+    card._busy = true;
+    const st = card.querySelector(".uc-stage"), hold = HOLD * num("--k");
+    const stale = () => g !== undefined && g !== gen;
+    card.classList.add("uc-live");
+    if (st.dataset.mode === "toggle"){
+      for (const end of [true, false]){
+        if (end && stale()) continue;
+        if (end && st.dataset.cycle){
+          const items = [...st.querySelectorAll(st.dataset.cycle)];
+          const next = (items.findIndex(x => x.classList.contains("on")) + 1) % items.length;
+          items.forEach((x, j) => x.classList.toggle("on", j === next));
+          st.style.setProperty("--i", next);
+        }
+        const ms = moveMs(st);
+        st.classList.toggle("at-end", end);
+        st.classList.toggle("back", !end);
+        card._dot?.(ms);
+        await wait(stale() ? ms : ms + hold);
+      }
+    } else {
+      const targets = st.dataset.targets ? st.dataset.targets.split("|") : null;
+      const el = targets ? st.querySelector(targets[(card._turn = ((card._turn ?? -1) + 1) % targets.length)]) : st;
+      const ms = moveMs(st);
+      restart(el, "go");
+      card._dot?.(ms);
+      await wait(ms + 40);
+      el.classList.remove("go");
+      if (!stale()) await wait(hold);
+    }
+    card.classList.remove("uc-live");
+    card._busy = false;
+  }
+
+  // Loops run only for cards on screen, in the open view, without reduced motion
+  const seen = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+  cards.forEach(c => io.observe(c));
+  const live = c => seen.has(c) && !view.hidden && !reduce.matches;
+
+  let mode = "all", gen = 0;
+  function startLoops(){
+    const g = ++gen;
+    view.classList.toggle("uc-spot", mode === "spot");
+    cards.forEach(c => c.classList.remove("uc-dim"));
+    if (mode === "all"){
+      cards.forEach((c, i) => (async () => {
+        await wait(i * 140);
+        while (g === gen){ if (live(c)) await visit(c, g); else await wait(400); }
+      })());
+    } else if (mode === "spot"){
+      (async () => {
+        while (g === gen){
+          let played = false;
+          for (const c of cards){
+            if (g !== gen) break;
+            if (!live(c)) continue;
+            played = true;
+            while (cards.some(x => x !== c && x._busy)) await wait(60);
+            if (g !== gen) break;
+            cards.forEach(x => x.classList.toggle("uc-dim", x !== c));
+            await visit(c, g);
+          }
+          if (!played) await wait(400);
+        }
+        cards.forEach(c => c.classList.remove("uc-dim"));
+      })();
+    }
+  }
+
+  view.querySelectorAll("[data-uc-loop]").forEach(b => b.addEventListener("click", () => {
+    mode = b.dataset.ucLoop;
+    view.querySelectorAll("[data-uc-loop]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    startLoops();
+  }));
+  cards.forEach(card => {
+    const st = card.querySelector(".uc-stage");
+    st.addEventListener("click", () => visit(card));
+    st.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); visit(card); } });
+  });
+  reduce.addEventListener("change", startLoops);
+
+  window.__craftFeel();
+  startLoops();
+})();
+
 document.querySelectorAll("[data-feel]").forEach(b => b.addEventListener("click", () => {
   Object.assign(feel, FEEL_PRESETS[b.dataset.feel]);
   syncFeelUI(b.dataset.feel);
@@ -4083,6 +4630,7 @@ function springResponse(kMult){
 const NS = "http://www.w3.org/2000/svg";
 const curveCards = [];
 document.querySelectorAll(".card").forEach(card => {
+  if (card.closest("#view-craft")) return;
   const meta = card.querySelector(".meta"), state = meta.querySelector(".state");
   const pk = card.dataset.pkind ? PK_AUTH[card.dataset.pkind] : null;
   const box = document.createElement("div"); box.className = "curve";
